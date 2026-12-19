@@ -21,6 +21,9 @@ import {timelineRouter} from '../server/timeline/router';
 // Load environmental variables
 dotenv.config({});
 
+// Neutralize query operators (e.g. $ne) in user-supplied filter values
+mongoose.set('sanitizeFilter', true);
+
 // Connect to mongoDB
 const mongoConnectionUrl = process.env.MONGO_SRV;
 if (!mongoConnectionUrl) {

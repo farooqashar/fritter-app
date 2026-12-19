@@ -27,7 +27,7 @@ const isCurrentSessionUserExists = async (req: Request, res: Response, next: Nex
  */
 const isValidUsername = (req: Request, res: Response, next: NextFunction) => {
   const usernameRegex = /^\w+$/i;
-  if (!usernameRegex.test(req.body.username)) {
+  if (typeof req.body.username !== 'string' || !usernameRegex.test(req.body.username)) {
     res.status(400).json({
       error: 'Username must be a nonempty alphanumeric string.'
     });
@@ -57,7 +57,7 @@ const isValidBio = async (req: Request, res: Response, next: NextFunction) => {
  */
 const isValidPassword = (req: Request, res: Response, next: NextFunction) => {
   const passwordRegex = /^\S+$/;
-  if (!passwordRegex.test(req.body.password)) {
+  if (typeof req.body.password !== 'string' || !passwordRegex.test(req.body.password)) {
     res.status(400).json({
       error: 'Password must be a nonempty string.'
     });
@@ -71,9 +71,9 @@ const isValidPassword = (req: Request, res: Response, next: NextFunction) => {
  * Checks if a user with username and password in req.body exists
  */
 const isAccountExists = async (req: Request, res: Response, next: NextFunction) => {
-  const {username, password} = req.body as {username: string; password: string};
+  const {username, password} = req.body as {username: unknown; password: unknown};
 
-  if (!username || !password) {
+  if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
     res.status(400).json({error: `Missing ${username ? 'password' : 'username'} credentials for sign in.`});
     return;
   }
