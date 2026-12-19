@@ -118,8 +118,8 @@ router.post(
  *
  * @name PUT /api/users
  *
- * @param {string} username - The user's new username
- * @param {string} password - The user's new password
+ * @param {string} username? - The user's new username
+ * @param {string} password? - The user's new password
  * @param {string} bio? - The user's new bio
  * @return {UserResponse} - The updated user
  * @throws {403} - If user is not logged in
@@ -130,10 +130,10 @@ router.put(
   '/',
   [
     userValidator.isUserLoggedIn,
-    userValidator.isValidUsername,
+    userValidator.isValidUsernameIfPresent,
     userValidator.isValidBio,
     userValidator.isUsernameNotAlreadyInUse,
-    userValidator.isValidPassword
+    userValidator.isValidPasswordIfPresent
   ],
   async (req: Request, res: Response) => {
     const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn

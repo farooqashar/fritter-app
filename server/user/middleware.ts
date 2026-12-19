@@ -68,6 +68,30 @@ const isValidPassword = (req: Request, res: Response, next: NextFunction) => {
 };
 
 /**
+ * Checks if a username in req.body is valid, if one was provided
+ */
+const isValidUsernameIfPresent = (req: Request, res: Response, next: NextFunction) => {
+  if (req.body.username === undefined) {
+    next();
+    return;
+  }
+
+  isValidUsername(req, res, next);
+};
+
+/**
+ * Checks if a password in req.body is valid, if one was provided
+ */
+const isValidPasswordIfPresent = (req: Request, res: Response, next: NextFunction) => {
+  if (req.body.password === undefined) {
+    next();
+    return;
+  }
+
+  isValidPassword(req, res, next);
+};
+
+/**
  * Checks if a user with username and password in req.body exists
  */
 const isAccountExists = async (req: Request, res: Response, next: NextFunction) => {
@@ -168,5 +192,7 @@ export {
   isAuthorExists,
   isValidUsername,
   isValidPassword,
+  isValidUsernameIfPresent,
+  isValidPasswordIfPresent,
   isValidBio
 };
