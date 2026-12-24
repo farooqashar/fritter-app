@@ -3,31 +3,19 @@
 <template>
   <main>
     <br>
-    <center class="time">
-      <digital-clock
-        blink="true"
-        display-seconds="true"
-        twelve-hour="true"
-      />
-    </center>
-    <kinesis-container>
+    <div class="time centered">
+      <DigitalClock />
+    </div>
+    <KinesisPanel>
       <section v-if="$store.state.username">
-        <center>
-          <h2>
-            <kinesis-element strength="20">
-              How are you doing today, {{ $store.state.username }} ?
-            </kinesis-element>
-          </h2>
-        </center>
+        <h2 class="centered" data-kinesis>
+          How are you doing today, {{ $store.state.username }} ?
+        </h2>
         <section>
           <ExampleFreet />
-          <center>
-            <h3>
-              <kinesis-element strength="20">
-                Start out by freeting today by selecting an example Freet above!
-              </kinesis-element>
-            </h3>
-          </center>
+          <h3 class="centered" data-kinesis>
+            Start out by freeting today by selecting an example Freet above!
+          </h3>
         </section>
         <CreateFreetForm :current-freet="$store.state.selectExampleFreet.name" />
       </section>
@@ -44,7 +32,7 @@
           </h3>
         </article>
       </section>
-    </kinesis-container>
+    </KinesisPanel>
     <section>
       <header>
         <div class="left">
@@ -87,13 +75,13 @@ import FreetComponent from '@/components/Freet/FreetComponent.vue';
 import ExampleFreet from '@/components/ExampleFreets/ExampleFreet.vue';
 import CreateFreetForm from '@/components/Freet/CreateFreetForm.vue';
 import GetFreetsForm from '@/components/Freet/GetFreetsForm.vue';
-import DigitalClock from "vue-digital-clock";
-import { KinesisContainer,KinesisElement } from 'vue-kinesis'
+import DigitalClock from '@/components/common/DigitalClock.vue';
+import KinesisPanel from '@/components/common/KinesisPanel.vue';
 
 
 export default {
   name: 'FreetPage',
-  components: {FreetComponent, GetFreetsForm, CreateFreetForm, ExampleFreet, DigitalClock, KinesisContainer,KinesisElement },
+  components: {FreetComponent, GetFreetsForm, CreateFreetForm, ExampleFreet, DigitalClock, KinesisPanel},
   mounted() {
     this.$refs.getFreetsForm.submit();
   }

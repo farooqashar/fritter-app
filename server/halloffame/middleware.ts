@@ -14,11 +14,9 @@ import HOFModel from '../halloffame/model';
  */
 const isInitializedHOF = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const actualHOF = await HOFModel.findOne({user: req.session.userId});
     if (actualHOF) {
       res.status(403).json({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         error: {hofExists: `Hall of Fame already exists for user with user id ${req.session.userId}`}
       });
       return;
@@ -35,18 +33,15 @@ const isInitializedHOF = async (req: Request, res: Response, next: NextFunction)
  */
 const isNotInitializedHOF = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     const actualHOF = await HOFModel.findOne({user: req.session.userId});
     if (!actualHOF) {
       res.status(404).json({
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
         error: {noHof: `Hall of Fame does not exists for user with user id ${req.session.userId}.`}
       });
       return;
     }
   } catch (err: unknown) {
     res.status(404).json({
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
       error: {noHof: `Hall of Fame does not exists for user with user id ${req.session.userId}.`}
     });
     return;

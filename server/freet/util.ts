@@ -27,11 +27,9 @@ const formatDate = (date: Date): string => moment(date).format('MMMM Do YYYY, h:
  * @returns {FreetResponse} - The freet object formatted for the frontend
  */
 const constructFreetResponse = (freet: HydratedDocument<Freet>): FreetResponse => {
-  const freetCopy: PopulatedFreet = {
-    ...freet.toObject({
-      versionKey: false // Cosmetics; prevents returning of __v property
-    })
-  };
+  const freetCopy = freet.toObject<PopulatedFreet>({
+    versionKey: false // Cosmetics; prevents returning of __v property
+  });
   const {username} = freetCopy.authorId;
   delete freetCopy.authorId;
   return {

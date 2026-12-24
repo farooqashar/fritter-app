@@ -26,7 +26,7 @@ router.put(
     timelineValidator.isValidPersonal
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
     const timelineObject = await TimelineCollection.updateTimeline(userId, req.body);
     res.status(201).json({
       message: 'Your Timeline object was successfuly changed.',

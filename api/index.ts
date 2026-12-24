@@ -18,6 +18,13 @@ import {credibilityCreditRouter} from '../server/credibilityCredits/router';
 import {followRouter} from '../server/follow/router';
 import {timelineRouter} from '../server/timeline/router';
 
+declare module 'express-session' {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
+  interface SessionData {
+    userId?: string;
+  }
+}
+
 // Load environmental variables
 dotenv.config({});
 

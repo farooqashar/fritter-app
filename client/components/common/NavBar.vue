@@ -4,12 +4,9 @@
 
 <template>
   <nav>
-    <particles-bg
-      type="fountain"
-      bg="true"
-    />
+    <DecorativeParticles />
     <div class="left">
-      <img src="../../public/logo.svg">
+      <img src="/logo.svg" alt="">
       <h1 class="title">
         Fritter
       </h1>
@@ -61,10 +58,10 @@
 </template>
 
 <script>
-import { ParticlesBg } from "particles-bg-vue";
+import DecorativeParticles from './DecorativeParticles.vue';
 
 export default {
-  components: {ParticlesBg},
+  components: {DecorativeParticles},
 }
 </script>
 
@@ -76,6 +73,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     position: sticky;
+    isolation: isolate;
 }
 
 .title {

@@ -58,6 +58,8 @@ export default {
      */
     return {
       contentValue: "",
+      title: '',
+      buttonTitle: '',
       url: '', // Url to submit form to
       method: 'GET', // Form request method
       hasBody: false, // Whether or not form request has a body
@@ -119,8 +121,8 @@ export default {
           this.callback();
         }
       } catch (e) {
-        this.$set(this.alerts, e, 'error');
-        setTimeout(() => this.$delete(this.alerts, e), 3000);
+        this.alerts[e] = 'error';
+        setTimeout(() => delete this.alerts[e], 3000);
       }
     }
   }

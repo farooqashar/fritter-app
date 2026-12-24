@@ -26,7 +26,7 @@ router.post(
     userValidator.isUserLoggedIn
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
     const userRelationshipObject = await UserRelationshipCollection.addOne(userId, req.body.relationshipStatus, req.body.bestFriends);
     res.status(201).json({
       message: 'Your relationship status object was created successfully.',
@@ -50,7 +50,7 @@ router.put(
     userValidator.isUserLoggedIn
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
 
     const newRelationshipStatus = await UserRelationshipCollection.updateOne(userId, req.body);
     res.status(200).json({

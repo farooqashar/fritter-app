@@ -25,7 +25,7 @@ router.post(
     followValidator.isValidFollowing
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
     const followObj = await FollowCollection.addFollowObject(userId, req.body.following);
     res.status(201).json({
       message: 'Your Follow object was created successfully.',
@@ -49,7 +49,7 @@ router.put(
     followValidator.isValidFollowing
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
 
     const newFollow = await FollowCollection.updateFollowing(userId, req.body);
     res.status(200).json({

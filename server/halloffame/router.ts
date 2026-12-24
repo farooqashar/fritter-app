@@ -26,7 +26,7 @@ router.post(
     hofValidator.isInitializedHOF
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
     const HOFobj = await HOFCollection.initializeHallOfFame(userId);
     res.status(201).json({
       message: 'Your Hall of Fame has been successfully created.',
@@ -53,7 +53,7 @@ router.put(
     hofValidator.isFreetExists
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
     const HOFobj = await HOFCollection.toggleFreetForHOF(userId, req.body.freetId as string);
     res.status(201).json({
       message: 'Your Hall of Fame has been successfully updated.',

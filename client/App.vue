@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div>
     <header>
       <NavBar />
     </header>
@@ -112,7 +112,11 @@ input[type=text]:focus, input[type=password]:focus {
   background-color: lightgray;
 }
 
-button {
+.centered {
+  text-align: center;
+}
+
+button, .button-link {
   background-color: #3457D5;
   border: none;
   border-radius: 20px;

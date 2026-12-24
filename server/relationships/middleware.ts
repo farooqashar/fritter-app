@@ -59,17 +59,18 @@ const isValidBestFriends = async (req: Request, res: Response, next: NextFunctio
  * Checks if a user exists and is provided
  */
 const isUserExisting = async (req: Request, res: Response, next: NextFunction) => {
+  const userId = typeof req.query.userId === 'string' ? req.query.userId : undefined;
   try {
-    const actualUser = await UserModel.findOne({_id: req.query.userId});
+    const actualUser = userId === undefined ? null : await UserModel.findOne({_id: userId});
     if (!actualUser) {
       res.status(404).json({
-        error: {invalidUser: `A user with id ${req.query.userId as string} does not exist.`}
+        error: {invalidUser: `A user with id ${userId} does not exist.`}
       });
       return;
     }
   } catch (err: unknown) {
     res.status(404).json({
-      error: {invalidUser: `A user with id ${req.query.userId as string} does not exist.`}
+      error: {invalidUser: `A user with id ${userId} does not exist.`}
     });
     return;
   }
