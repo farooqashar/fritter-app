@@ -38,7 +38,7 @@ const status = computed(() => {
   const position = game.value;
   const turn = position.turn() === 'w' ? 'White' : 'Black';
   if (position.isCheckmate()) return `Checkmate. ${turn === 'White' ? 'Black' : 'White'} wins.`;
-  if (position.isDraw()) return 'Draw.';
+  if (position.isStalemate() || position.isInsufficientMaterial()) return 'Draw.';
   return `${turn} to move${position.isCheck() ? ' (check)' : ''}.`;
 });
 
@@ -49,12 +49,13 @@ const cells = computed(() => game.value.board().flatMap((rank, y) => rank.map((p
 }))));
 
 function select({square, piece}) {
-  if (game.value.isGameOver()) return;
+  const position = game.value;
+  if (position.isCheckmate() || position.isStalemate() || position.isInsufficientMaterial()) return;
   if (destinations.value.includes(square)) {
-    game.value.move({from: selected.value, to: square, promotion: 'q'});
+    position.move({from: selected.value, to: square, promotion: 'q'});
     triggerRef(game);
     selected.value = null;
-  } else if (piece?.color === game.value.turn() && selected.value !== square) {
+  } else if (piece?.color === position.turn() && selected.value !== square) {
     selected.value = square;
   } else {
     selected.value = null;
