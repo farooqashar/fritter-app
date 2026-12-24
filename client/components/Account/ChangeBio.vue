@@ -18,8 +18,8 @@ export default {
       title: 'Change User Bio',
       callback: () => {
         const message = 'Successfully changed bio!';
-        this.$set(this.alerts, message, 'success');
-        setTimeout(() => this.$delete(this.alerts, message), 3000);
+        this.alerts[message] = 'success';
+        setTimeout(() => delete this.alerts[message], 3000);
       }
     };
   }

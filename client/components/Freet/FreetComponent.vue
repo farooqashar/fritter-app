@@ -7,7 +7,7 @@
   >
     <header>
       <section class="top">
-        <avatar :username="freet.author" />
+        <UserAvatar :username="freet.author" />
 
         <div class="author">
           @{{ freet.author }}
@@ -81,12 +81,12 @@
 
 <script>
 
-import Avatar from 'vue-avatar'
+import UserAvatar from '@/components/common/UserAvatar.vue';
 
 export default {
   name: 'FreetComponent',
   components: {
-    Avatar,
+    UserAvatar,
   },
   props: {
     // Data from the stored freet
@@ -178,8 +178,8 @@ export default {
 
                   this.$store.commit('updateHOFFreets', result.freets);
                 }
-                this.$set(this.alerts, "Successfully toggled this freet to/from the Hall of Fame!", 'success')
-                setTimeout(() => this.$delete(this.alerts, "Successfully toggled this freet to/from the Hall of Fame!"), 3000);
+                this.alerts["Successfully toggled this freet to/from the Hall of Fame!"] = 'success'
+                setTimeout(() => delete this.alerts["Successfully toggled this freet to/from the Hall of Fame!"], 3000);
               }
 
              } catch (e) {
@@ -192,8 +192,8 @@ export default {
        */
       if (this.freet.content === this.draft) {
         const error = 'Error: Edited freet content should be different than current freet content.';
-        this.$set(this.alerts, error, 'error'); // Set an alert to be the error text, timeout of 3000 ms
-        setTimeout(() => this.$delete(this.alerts, error), 3000);
+        this.alerts[error] = 'error'; // Set an alert to be the error text, timeout of 3000 ms
+        setTimeout(() => delete this.alerts[error], 3000);
         return;
       }
 
@@ -202,8 +202,8 @@ export default {
         message: 'Successfully edited freet!',
         body: JSON.stringify({content: this.draft}),
         callback: () => {
-          this.$set(this.alerts, params.message, 'success');
-          setTimeout(() => this.$delete(this.alerts, params.message), 3000);
+          this.alerts[params.message] = 'success';
+          setTimeout(() => delete this.alerts[params.message], 3000);
         }
       };
       this.request(params);
@@ -234,8 +234,8 @@ export default {
 
         params.callback();
       } catch (e) {
-        this.$set(this.alerts, e, 'error');
-        setTimeout(() => this.$delete(this.alerts, e), 3000);
+        this.alerts[e] = 'error';
+        setTimeout(() => delete this.alerts[e], 3000);
       }
     }
   }

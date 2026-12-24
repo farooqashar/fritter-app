@@ -6,57 +6,36 @@
     <section>
       <header>
         <h2>Account Settings For @{{ $store.state.username }} (ID: {{ $store.state.userId }})</h2>
-        <center><p>{{ $store.state.bio ? $store.state.bio : " " }}</p></center>
+        <p class="centered">{{ $store.state.bio ? $store.state.bio : " " }}</p>
         <div class="top">
           <router-link
             to="/editProfile"
-            tag="button"
+            class="button-link"
           >
             Edit Profile
           </router-link>
           <br>
           <router-link
             to="/manageEnemies"
-            tag="button"
+            class="button-link"
           >
             Manage Enemies
           </router-link>
         </div>
         <br>
         <br>
-        <center>
+        <div class="centered">
           <CredComponent />
-          <vue-flashcard 
-            front="Relationship Status" 
-            :back="$store.state.curRelationshipStatus"
-            color-back="#72A0C1"
-            color-text-back="blue"
-            header-front=""
-            header-back="Relationship Status"
-            footer-front="Click To Reveal"
-            footer-back="Click To Go Back"
-          />
-          <vue-flashcard 
-            front="Best Friends" 
-            :back="$store.state.bff[0]"
-            color-back="#72A0C1"
-            color-text-back="blue"
-            header-front=""
-            header-back="Best Friends"
-            footer-front="Click To Reveal"
-            footer-back="Click To Go Back"
-          />
-          <vue-flashcard 
-            front="Enemies" 
-            :back="$store.state.enemies[0]"
-            color-back="#72A0C1"
-            color-text-back="blue"
-            header-front=""
-            header-back="Enemies"
-            footer-front="Click To Reveal"
-            footer-back="Click To Go Back"
-          />
-        </center>
+          <FlipCard title="Relationship Status">
+            <template #back>{{ $store.state.curRelationshipStatus || 'Not set' }}</template>
+          </FlipCard>
+          <FlipCard title="Best Friends">
+            <template #back>{{ $store.state.bff[0] || 'None' }}</template>
+          </FlipCard>
+          <FlipCard title="Enemies">
+            <template #back>{{ $store.state.enemies[0] || 'None' }}</template>
+          </FlipCard>
+        </div>
       </header>
       <ChangeUsernameForm />
       <ChangePasswordForm />
@@ -69,7 +48,7 @@
       <LogoutForm />
       <DeleteAccountForm />
     </section>
-    <Snow />
+    <DecorativeParticles snow />
   </main>
 </template>
 
@@ -80,8 +59,8 @@ import DeleteAccountForm from '@/components/Account/DeleteAccountForm.vue';
 import ChangeBio from '@/components/Account/ChangeBio.vue';
 import LogoutForm from '@/components/Account/LogoutForm.vue';
 import CredComponent from '@/components/CredibilityCredits.vue/CredComponent.vue';
-import vueFlashcard from 'vue-flashcard';
-import Snow from 'vue-niege';
+import FlipCard from '@/components/common/FlipCard.vue';
+import DecorativeParticles from '@/components/common/DecorativeParticles.vue';
 
 
 
@@ -93,9 +72,9 @@ export default {
     DeleteAccountForm,
     LogoutForm,
     CredComponent,
-    vueFlashcard,
+    FlipCard,
     ChangeBio,
-    Snow
+    DecorativeParticles
     }
 };
 </script>

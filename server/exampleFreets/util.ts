@@ -17,11 +17,9 @@ type ExampleFreetResponse = {
  * @returns {ExampleFreetResponse} - The freet object formatted for the frontend
  */
 const constructExampleFreetResponse = (freet: HydratedDocument<ExampleFreet>): ExampleFreetResponse => {
-  const freetCopy: ExamplePopulatedFreet = {
-    ...freet.toObject({
-      versionKey: false // Cosmetics; prevents returning of __v property
-    })
-  };
+  const freetCopy = freet.toObject<ExamplePopulatedFreet>({
+    versionKey: false // Cosmetics; prevents returning of __v property
+  });
   const {username} = freetCopy.authorId;
   delete freetCopy.authorId;
   return {

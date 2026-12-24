@@ -1,25 +1,26 @@
 <template>
   <section id="dropdown">
-    <center>
-      <dropdown
+    <div class="centered">
+      <OptionSelect
         :options="$store.state.exampleFreets" 
         :selected="$store.state.selectExampleFreet" 
-        :placeholder="'Select an Item'" 
-        :close-on-outside-click="boolean"
-        @updateOption="methodToRunOnSelect"
+        placeholder="Select an Item"
+        @update-option="methodToRunOnSelect"
       />
-      <a href="#/manageExampleFreets"><font-awesome-icon icon="fa-solid fa-plus" /></a>
-    </center>
+      <router-link to="/manageExampleFreets" aria-label="Manage example freets">
+        <font-awesome-icon icon="fa-solid fa-plus" />
+      </router-link>
+    </div>
   </section>
 </template>
 
 <script>
-import dropdown from 'vue-dropdowns';
+import OptionSelect from '@/components/common/OptionSelect.vue';
 
 export default {
 
         components: {
-            'dropdown': dropdown,
+            OptionSelect
         },
         data() {
           return {

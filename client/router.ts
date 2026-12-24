@@ -1,5 +1,5 @@
-import Vue from 'vue';
-import VueRouter from 'vue-router';
+import {createRouter, createWebHashHistory} from 'vue-router';
+import store from './store';
 import FreetsPage from './components/Freet/FreetsPage.vue';
 import AccountPage from './components/Account/AccountPage.vue';
 import HallOfFamePage from './components/HallOfFame/HallOfFamePage.vue';
@@ -10,8 +10,6 @@ import EditProfile from './components/Relationships/EditProfile.vue';
 import LoginPage from './components/Login/LoginPage.vue';
 import NotFound from './NotFound.vue';
 
-Vue.use(VueRouter);
-
 const routes = [
   {path: '/', name: 'Home', component: FreetsPage},
   {path: '/account', name: 'Account', component: AccountPage},
@@ -21,46 +19,24 @@ const routes = [
   {path: '/manageExampleFreets', name: 'Manage Example Freets', component: ManageExampleFreets},
   {path: '/editProfile', name: 'Edit Profile', component: EditProfile},
   {path: '/login', name: 'Login', component: LoginPage},
-  {path: '*', name: 'Not Found', component: NotFound}
+  {path: '/:pathMatch(.*)*', name: 'Not Found', component: NotFound}
 ];
 
-const router = new VueRouter({routes});
+const router = createRouter({history: createWebHashHistory(), routes});
 
 /**
  * Navigation guards to prevent user from accessing wrong pages.
  */
-router.beforeEach((to, from, next) => {
-  if (router.app.$store) {
-    if (to.name === 'Login' && router.app.$store.state.username) {
-      next({name: 'Account'}); // Go to Account page if user navigates to Login and are signed in
-      return;
-    }
+const protectedRoutes = new Set(['Account', 'Hall of Fame', 'Manage Example Freets', 'Edit Profile', 'Manage Enemies']);
 
-    if (to.name === 'Account' && !router.app.$store.state.username) {
-      next({name: 'Login'}); // Go to Login page if user navigates to Account and are not signed in
-      return;
-    }
-
-    if (to.name === 'Hall of Fame' && !router.app.$store.state.username) {
-      next({name: 'Login'}); // Go to Login page if user navigates to Account and are not signed in
-      return;
-    }
-    if (to.name === 'Manage Example Freets' && !router.app.$store.state.username) {
-      next({name: 'Login'}); // Go to Login page if user navigates to Account and are not signed in
-      return;
-    }
-    if (to.name === 'Edit Profile' && !router.app.$store.state.username) {
-      next({name: 'Login'}); // Go to Login page if user navigates to Account and are not signed in
-      return;
-    }
-
-    if (to.name === 'Manage Enemies' && !router.app.$store.state.username) {
-      next({name: 'Login'}); // Go to Login page if user navigates to Account and are not signed in
-      return;
-    }
+router.beforeEach(to => {
+  if (to.name === 'Login' && store.state.username) {
+    return {name: 'Account'};
   }
 
-  next();
+  if (typeof to.name === 'string' && protectedRoutes.has(to.name) && !store.state.username) {
+    return {name: 'Login'};
+  }
 });
 
 export default router;

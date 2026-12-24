@@ -1,38 +1,26 @@
 <!-- Page for user Game Page -->
 <template>
   <main>
-    <Ribbon
-      text="Games!"
-      position="left-top"
-    />
-    <center>
-    <section>
-      <header>
-        <h2>Games? Games!</h2>
-      </header>
-    </section>
-    
-    <Maze />
-    <chessboard />
-    </center>
+    <PageRibbon text="Games!" />
+    <div class="centered">
+      <section>
+        <header>
+          <h2>Games? Games!</h2>
+        </header>
+      </section>
+      <MazeGame />
+      <ChessGame />
+    </div>
   </main>
 </template>
 
 <script>
-import CelebrationConfetti from '@/components/Celebrations/CelebrationConfetti.vue';
-import Ribbon from 'vue-ribbon';
-import Maze from 'vue-maze'
-import {chessboard} from 'vue-chessboard'
-import 'vue-chessboard/dist/vue-chessboard.css'
-
+import PageRibbon from '@/components/common/PageRibbon.vue';
+import MazeGame from './MazeGame.vue';
+import ChessGame from './ChessGame.vue';
 
 export default {
-  name: 'Game',
-  components: {
-    CelebrationConfetti,
-    Ribbon,
-    Maze,
-    chessboard
-    }, 
+  name: 'GamesPage',
+  components: {PageRibbon, MazeGame, ChessGame}
 };
 </script>

@@ -3,7 +3,7 @@ Congrats, you've completed the Fritter backend! Now it's time to make an interfa
 
 ## Starter Code
 
-This starter code implements freets, feeds, and forms with no styling. The backend starter code for freets and users from the previous assignment (A5) is contained in the `server` folder. The frontend starter code is in the `client` folder and is implemented using the [Vue](https://v2.vuejs.org/) framework.
+This starter code implements freets, feeds, and forms with no styling. The backend starter code for freets and users from the previous assignment (A5) is contained in the `server` folder. The frontend is in the `client` folder and uses [Vue 3](https://vuejs.org/) with [Vite](https://vite.dev/).
 
 The project is structured as follows:
 
@@ -57,11 +57,11 @@ Once you're done, test once more that you can run the project locally. Now you'r
 ## Running locally
 
 Running locally requires a few extra npm scripts from `package.json` in comparison to A5.
-1. Run `npm run serve`, which compiles the frontend for hot-reloading with webpack and serves it at port `8080`.
+1. Run `npm run serve`, which serves the frontend with Vite hot reloading at port `8080`.
 2. Open a new terminal (with the original one still open) and run `npm run dev` to start the backend at port `3000`.
 3. To view your website, **connect to [localhost:8080](http://localhost:8080)** (instead of port 3000) since the backend will no longer serve any HTML files.
 
-Vue proxies any URL it can't resolve on the client side (at port 8080) to the server (to port 3030), which is why we can call API routes using relative URLs (such as `fetch('/api/freets')`). See `client/vue.config.js` and associated [Vue CLI docs](https://cli.vuejs.org/config/#vue-config-js) for more details.
+Vite proxies requests under `/api` to the backend at port `3000`, so frontend code can use relative URLs such as `fetch('/api/freets')`. See `client/vite.config.mts` for the proxy settings.
 
 ## Deployment to Vercel
 
@@ -69,7 +69,7 @@ We will be using Vercel to host a publicly accessible deployment of your applica
 
 1. Log in to Vercel and go to the [project creation page](https://vercel.com/new) and select `Continue with GitHub`.
 
-2. Find your frontend repository you just created and click `Import`. For the `Framework Preset`, choose `Vue.js`. In the `Build and Output Settings` section, toggle the override switch for `Output Directory` and set it to `client/dist`. In the `Environment Variables` section, add an entry where `NAME` is `MONGO_SRV` and `VALUE` is your [MongoDB secret](https://github.com/61040-fa22/fritter-backend#mongodb-atlas-setup).
+2. Import your repository and keep its root directory set to the repository root. Select the `Vite` framework preset, set the build command to `npm run build`, and set the output directory to `client/dist`. In the `Environment Variables` section, set `MONGO_SRV` to your [MongoDB secret](https://github.com/61040-fa22/fritter-backend#mongodb-atlas-setup).
 
 3. Click `Deploy` and you will get a link like `https://fritter-starter-abcd.vercel.app/` where you can access your site.
 
@@ -135,16 +135,11 @@ Routing on the server side means the server sending a response based on the URL 
 
 However, in a [Single-Page Application (SPA)](https://developer.mozilla.org/en-US/docs/Glossary/SPA) like the one we're developing, the client-side JavaScript can intercept the navigation, dynamically fetch new data, and update the current page without full page reloads. This typically results in a more snappy user experience, especially for use cases that are more like actual "applications", where the user is expected to perform many interactions over a long period of time.
 
-In such SPAs, the "routing" is done on the client side, in the browser. A client-side router is responsible for managing the application's rendered view using browser APIs such as History API or the hashchange event. We use the [Vue Router](https://v3.router.vuejs.org) library for client-side routing, which is referenced in `client/router.ts`.
+In such SPAs, the "routing" is done on the client side, in the browser. We use [Vue Router 4](https://router.vuejs.org/) with hash history, configured in `client/router.ts`.
 
 ### References
 
-> **IMPORTANT:** This starter code uses **[version 2](https://v2.vuejs.org/) of Vue**, not [version 3](https://vuejs.org/)! There are multiple significant breaking changes between the two versions, so **please only consult documentation, StackOverflow questions, and other resources that reference Vue 2**.
-
-Here is a list of documentation you may want to consult while working with Vue:
-
-* [Vue 2 main library documentation](https://v2.vuejs.org)
-* [Vue Router for Vue 2](https://v3.router.vuejs.org)
-* [Vuex for Vue 2](https://v3.vuex.vuejs.org)
-* [Vue Template Explorer for Vue 2](https://v2.template-explorer.vuejs.org)
+* [Vue 3 documentation](https://vuejs.org/)
+* [Vue Router 4 documentation](https://router.vuejs.org/)
+* [Vuex 4 documentation](https://vuex.vuejs.org/)
 * [MDN's in-depth Vue tutorials](https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks#vue_tutorials)

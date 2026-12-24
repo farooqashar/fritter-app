@@ -1,13 +1,10 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import {createStore} from 'vuex';
 import createPersistedState from 'vuex-persistedstate';
-
-Vue.use(Vuex);
 
 /**
  * Storage for data that needs to be accessed from various compoentns.
  */
-const store = new Vuex.Store({
+const store = createStore({
   state: {
     filter: null, // Username to filter shown freets by (null = show all)
     freets: [], // All freets created in the app
@@ -28,9 +25,9 @@ const store = new Vuex.Store({
       /**
        * Add a new message to the global alerts.
        */
-      Vue.set(state.alerts, payload.message, payload.status);
+      state.alerts[payload.message] = payload.status;
       setTimeout(() => {
-        Vue.delete(state.alerts, payload.message);
+        delete state.alerts[payload.message];
       }, 3000);
     },
     setUsername(state, username) {

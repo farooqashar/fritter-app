@@ -1,12 +1,14 @@
 {
   "compilerOptions": {
     "esModuleInterop": true,
-    "target": "es6",
+    "target": "es2022",
+    "lib": ["esnext"],
     "noImplicitAny": true,
-    "moduleResolution": "node",
+    "moduleResolution": "node16",
     "outDir": "./dist",
     "rootDir": "./",
     "baseUrl": "./",
-    "module": "commonjs"
-  }
+    "module": "node16"
+  },
+  "include": ["api/**/*.ts", "server/**/*.ts"]
 }

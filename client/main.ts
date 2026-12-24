@@ -1,10 +1,7 @@
-import Vue from 'vue';
-import { createApp } from "vue";
+import {createApp} from 'vue';
 import App from './App.vue';
 import router from './router';
 import store from './store';
-Vue.config.productionTip = false;
-import 'vue-directive-tooltip/dist/vueDirectiveTooltip.css';
 
 /* import the fontawesome core */
 import { library } from '@fortawesome/fontawesome-svg-core'
@@ -41,16 +38,8 @@ library.add(faThumbsUp)
 library.add(faGamepad)
 
 /* add font awesome icon component */
-Vue.component('font-awesome-icon', FontAwesomeIcon)
-
-new Vue({
-  router,
-  store,
-  render: h => h(App)
-}).$mount('#app');
-
-Vue.use(Tooltip);
-
-import VueRippler from "vue-rippler";
-
-Vue.use(VueRippler);
+createApp(App)
+  .use(store)
+  .use(router)
+  .component('font-awesome-icon', FontAwesomeIcon)
+  .mount('#app');

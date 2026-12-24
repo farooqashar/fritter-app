@@ -3,19 +3,19 @@
     <form @submit.prevent="submit">
       <section>
         <label>Relationship Status: </label>
-        <dropdown
+        <OptionSelect
           class="my-dropdown-toggle"
           :options="relationshipStatuses"
           :selected="{name:$store.state.curRelationshipStatus}" 
-          :placeholder="'Select Relationship Status'" 
-          :close-on-outside-click="boolean"
-          @updateOption="methodToRunOnSelect"
+          placeholder="Select Relationship Status"
+          @update-option="methodToRunOnSelect"
         />
       </section>
       <section>
-        <label :for="bestFriendsList">Best Friends:</label>
+        <label for="best-friends">Best Friends:</label>
         <textarea
-          :name="bestFriendsList"
+          id="best-friends"
+          name="best-friends"
           :value="$store.state.bff"
           @input="bestFriends = $event.target.value"
         />
@@ -30,12 +30,12 @@
 </template>
 
 <script>
-import dropdown from 'vue-dropdowns';
+import OptionSelect from '@/components/common/OptionSelect.vue';
 
 export default {
 
         components: {
-            'dropdown': dropdown,
+            OptionSelect
         },
         data() {
           return {
@@ -129,15 +129,8 @@ export default {
 <style scoped>
 .my-dropdown-toggle {
   border-radius: 5px;
-
-  ::v-deep .dropdown-toggle {
-    color: tomato;
-    font-size: 25px;
-    font-weight: 800;
-  }
-
-  ::v-deep .dropdown-toggle-placeholder {
-    color: #c4c4c4;
-  }
+  color: tomato;
+  font-size: 25px;
+  font-weight: 800;
 }
 </style>

@@ -27,7 +27,7 @@ router.put(
     credibilityCreditValidator.isValidCredit
   ],
   async (req: Request, res: Response) => {
-    const userId = (req.session.userId as string) ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
+    const userId = req.session.userId ?? ''; // Will not be an empty string since its validated in isUserLoggedIn
     const updatedCredibilityObj = await CredibilityCollection.updateOne(userId, 0);
     res.status(200).json({
       message: 'Your Credibility Credit was updated successfully.',

@@ -1,25 +1,22 @@
 <template>
   <section class="card">
-    <info-card
-      id="info-card"
-      front-type="text"
-      back-type="text"
-      front-title="Your Credibility Credits"
-      :front-data="$store.state.creds"
-      back-title="Your Credibility Credits"
-      back-data="<i>Credibility Credits are accumulated when your freets contain sources in order to create a better user experience.</i>"
-    />
+    <FlipCard id="info-card" title="Your Credibility Credits">
+      {{ $store.state.creds }}
+      <template #back>
+        <i>Credibility Credits are accumulated when your freets contain sources in order to create a better user experience.</i>
+      </template>
+    </FlipCard>
   </section>
 </template>
 
 <script>
-import InfoCard from 'vue-info-card';
+import FlipCard from '@/components/common/FlipCard.vue';
 
 
 export default {
 
   components: {
-        InfoCard
+        FlipCard
         },
     mounted() {
          this.getCredibilityCredit()

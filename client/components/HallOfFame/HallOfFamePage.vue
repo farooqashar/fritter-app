@@ -3,10 +3,7 @@
 
 <template>
   <main>
-    <Ribbon
-      text="Hall of Fame!"
-      position="left-top"
-    />
+    <PageRibbon text="Hall of Fame!" />
     <section>
       <header>
         <h2>@{{ $store.state.username }}'s Hall of Fame</h2>
@@ -33,14 +30,14 @@
 <script>
 import CelebrationConfetti from '@/components/Celebrations/CelebrationConfetti.vue';
 import FreetComponent from '@/components/Freet/FreetComponent.vue';
-import Ribbon from 'vue-ribbon';
+import PageRibbon from '@/components/common/PageRibbon.vue';
 
 export default {
   name: 'HallOfFamePage',
   components: {
     CelebrationConfetti,
     FreetComponent,
-    Ribbon
+    PageRibbon
     }, 
   data() {
   return {
